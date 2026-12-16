@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北北基山海夜景與美食全攻略｜30大必去景點 × 90道周邊美食</title>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            nightbg: '#0B1120',
+            nightcard: '#131C31',
+            seacyan: '#38BDF8',
+            nightgold: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-card: rgba(255, 255, 255, 0.88);
+      --border-card: rgba(148, 163, 184, 0.25);
+      --text-main: #0F172A;
+      --text-muted: #475569;
+    }
+    html.dark {
+      --bg-primary: #0B1120;
+      --bg-card: rgba(19, 28, 49, 0.78);
+      --border-card: rgba(56, 189, 248, 0.16);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+    }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-card);
+    }
+    .hero-glow-dark {
+      background: radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(245, 158, 11, 0.14), transparent 45%),
+                  linear-gradient(180deg, #0B1120 0%, #0F172A 100%);
+    }
+    .hero-glow-light {
+      background: radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.15), transparent 45%),
+                  radial-gradient(circle at 80% 30%, rgba(245, 158, 11, 0.12), transparent 45%),
+                  linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 100%);
+    }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+    }
+    html.dark .card-hover:hover {
+      box-shadow: 0 18px 36px -12px rgba(2, 6, 23, 0.75), 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+    html:not(.dark) .card-hover:hover {
+      box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(14, 165, 233, 0.35);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.55);
+    }
+    .fade-in-img {
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .fade-in-img.loaded {
+      opacity: 1;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-400/30 selection:text-sky-200">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-200/60 dark:border-sky-400/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-amber-400 flex items-center justify-center text-slate-950 font-black shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform">
+          北
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base tracking-wide leading-tight">北北基山海夜景指南</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">30大必去地標 × 90道周邊美食</div>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 日間/夜間模式切換 -->
+        <button id="themeToggleBtn" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800/90 dark:hover:bg-slate-700/90 text-slate-800 dark:text-slate-100 transition-colors cursor-pointer" title="切換日間海岸 / 夜間燈火模式">
+          <span id="themeIcon">☀️</span>
+          <span id="themeLabel" class="hidden sm:inline">日間海岸模式</span>
+        </button>
+
+        <!-- 我的口袋行程按鈕 -->
+        <button id="openDrawerBtn" type="button" class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-md shadow-sky-500/25 transition-all cursor-pointer">
+          <span>🎒</span>
+          <span>口袋行程</span>
+          <span id="favCountBadge" class="ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-slate-950 min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero 區塊 -->
+  <section id="top" class="relative overflow-hidden hero-glow-dark transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 sm:pt-16 sm:pb-20 relative z-10">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-400/30 mb-5">
+          <span>🌊 海岸夕陽</span>
+          <span class="opacity-40">•</span>
+          <span>🌃 百萬夜景</span>
+          <span class="opacity-40">•</span>
+          <span>🍜 在地必吃</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">
+          北北基山海夜景與<span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-400 bg-clip-text text-transparent">美食全攻略</span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+          一次網羅台北市、新北市、基隆市最經典的海景步道、百萬夜景制高點與港都河岸夕陽，每個景點皆嚴選 3 道在地人激推的周邊美食，幫你輕鬆規劃週末微旅行與深夜兜風行程。
+        </p>
+
+        <!-- 統計數據 -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mb-8">
+          <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-sky-500 dark:text-sky-400">3</div>
+            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">北北基縣市</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-amber-500 dark:text-amber-400">30</div>
+            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">精選必去景點</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 sm:p-4 text-center">
+            <div class="text-2xl sm:text-3xl font-black text-emerald-500 dark:text-emerald-400">90</div>
+            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">道在地周邊美食</div>
+          </div>
+        </div>
+
+        <!-- 快速操作按鈕 -->
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#explore" class="px-5 py-3 rounded-xl font-semibold text-sm bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg shadow-sky-500/25 transition-all">
+            開始探索景點 ↓
+          </a>
+          <a href="#routes" class="px-5 py-3 rounded-xl font-semibold text-sm glass-card hover:border-amber-400/60 transition-all">
+            🗺️ 精選推薦路線
+          </a>
+          <button id="heroRandomBtn" type="button" class="px-5 py-3 rounded-xl font-semibold text-sm bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-300 border border-amber-400/40 transition-all cursor-pointer">
+            🎲 隨機幫我選今晚去哪
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 智慧篩選與搜尋列 -->
+  <section id="explore" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+    <div class="glass-card rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+      <!-- 第一列：搜尋欄 + 隨機按鈕 -->
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="搜尋景點、行政區或美食（例如：芋圓、萬里蟹、胡椒餅、吉古拉、101）..."
+            class="w-full pl-10 pr-10 py-3 rounded-xl text-sm bg-slate-100/90 dark:bg-slate-900/80 border border-slate-300/70 dark:border-slate-700/80 focus:outline-none focus:ring-2 focus:ring-sky-400 transition-all"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 text-sm px-1.5 py-0.5 rounded-md cursor-pointer" title="清除搜尋">✕</button>
+        </div>
+        <button id="randomPickBtn" type="button" class="shrink-0 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 shadow-md shadow-amber-500/20 transition-all cursor-pointer">
+          🎲 隨機幫我選今晚去哪
+        </button>
+      </div>
+
+      <!-- 第二列：縣市篩選 + 景觀篩選 -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
+        <!-- 縣市按鈕 -->
+        <div class="flex flex-wrap items-center gap-2" id="cityFilterGroup">
+          <button data-city="all" class="city-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            全部 <span class="count-badge ml-1 opacity-80">(30)</span>
+          </button>
+          <button data-city="台北市" class="city-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            台北市 <span class="count-badge ml-1 opacity-80">(10)</span>
+          </button>
+          <button data-city="新北市" class="city-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            新北市 <span class="count-badge ml-1 opacity-80">(10)</span>
+          </button>
+          <button data-city="基隆市" class="city-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+            基隆市 <span class="count-badge ml-1 opacity-80">(10)</span>
+          </button>
+        </div>
+
+        <!-- 景觀類型按鈕 -->
+        <div class="flex flex-wrap items-center gap-2" id="typeFilterGroup">
+          <button data-type="all" class="type-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            全部景觀
+          </button>
+          <button data-type="sea" class="type-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            🌊 海景
+          </button>
+          <button data-type="night" class="type-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            🌃 夜景
+          </button>
+          <button data-type="both" class="type-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer">
+            ✨ 海景＋夜景雙享
+          </button>
+        </div>
+      </div>
+
+      <!-- 篩選狀態列 -->
+      <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-1 border-t border-slate-200/70 dark:border-slate-700/50">
+        <div id="resultSummary">顯示 30 個景點</div>
+        <button id="resetFiltersBtn" type="button" class="hidden text-sky-500 hover:text-sky-400 font-medium cursor-pointer">重設所有篩選</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 景點卡片牆 Grid -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1">
+    <div id="spotsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 由 JavaScript 動態渲染 30 張卡片 -->
+    </div>
+
+    <!-- 無搜尋結果提示 -->
+    <div id="emptyState" class="hidden text-center py-16 glass-card rounded-2xl">
+      <div class="text-4xl mb-3">🌊</div>
+      <h3 class="text-lg font-bold mb-1">找不到符合條件的景點或美食</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">試試看更換關鍵字（例如：芋圓、夜景、基隆、萬里蟹）或清除篩選條件。</p>
+      <button id="emptyResetBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 transition-all cursor-pointer">
+        顯示全部 30 個景點
+      </button>
+    </div>
+  </main>
+
+  <!-- 精選北北基推薦路線區塊 -->
+  <section id="routes" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-6">
+      <div class="text-xs font-bold tracking-wider uppercase text-amber-500 dark:text-amber-400 mb-1">CURATED ITINERARIES</div>
+      <h2 class="text-2xl sm:text-3xl font-black">精選北北基山海推薦路線</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">不知如何串聯景點與美食？直接展開以下 4 條經典路線，一鍵加入你的口袋行程。</p>
+    </div>
+
+    <div id="routesContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <!-- 由 JavaScript 動態渲染 4 條路線 -->
+    </div>
+  </section>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-slate-200/70 dark:border-slate-800/80 py-8 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div>© 2026 北北基山海夜景與美食全攻略｜精選 30 景點 × 90 道周邊美食</div>
+      <div>貼心提醒：出發前建議確認天氣與店家當日營業時間，夜間山路行車請注意安全。</div>
+    </div>
+  </footer>
+
+  <!-- 景點詳情 Modal -->
+  <div id="spotModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm">
+    <div id="modalCard" class="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-3xl overflow-hidden bg-white dark:bg-[#131C31] border border-slate-200 dark:border-sky-400/25 shadow-2xl">
+      <!-- Modal 頂部封閉按鈕 -->
+      <button id="closeModalBtn" type="button" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-slate-950/60 hover:bg-slate-950/85 text-white flex items-center justify-center backdrop-blur-md transition-colors cursor-pointer" aria-label="關閉視窗">
+        ✕
+      </button>
+
+      <!-- Modal 可捲動內容 -->
+      <div id="modalBody" class="overflow-y-auto flex-1">
+        <!-- 動態填入 -->
+      </div>
+
+      <!-- Modal 底部操作列 -->
+      <div id="modalFooter" class="p-4 sm:px-6 border-t border-slate-200 dark:border-slate-700/70 bg-slate-50/90 dark:bg-slate-900/80 flex flex-wrap items-center justify-between gap-3">
+        <!-- 動態填入 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 側邊抽屜：我的口袋行程 -->
+  <div id="drawerOverlay" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm transition-opacity">
+    <aside id="drawerPanel" class="absolute right-0 top-0 h-full w-full max-w-md bg-white dark:bg-[#0F172A] border-l border-slate-200 dark:border-sky-400/20 shadow-2xl flex flex-col transform transition-transform duration-300 translate-x-full">
+      <!-- Drawer 標題 -->
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <span>🎒</span> 我的口袋行程
+          </h2>
+          <p id="drawerSubtext" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">已收藏 0 個景點</p>
+        </div>
+        <button id="closeDrawerBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center justify-center cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Drawer 清單 -->
+      <div id="drawerList" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- 動態填入 -->
+      </div>
+
+      <!-- Drawer 底部按鈕 -->
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5 bg-slate-50 dark:bg-slate-900/60">
+        <button id="copyItineraryBtn" type="button" class="w-full py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white shadow-md transition-all cursor-pointer">
+          📋 一鍵複製文字行程表
+        </button>
+        <div id="clearConfirmBox" class="hidden flex items-center justify-between gap-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs">
+          <span class="text-rose-500 dark:text-rose-300 font-medium">確定要清空所有收藏嗎？</span>
+          <div class="flex gap-1.5">
+            <button id="confirmClearYes" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white font-semibold cursor-pointer">確定</button>
+            <button id="confirmClearNo" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-700 cursor-pointer">取消</button>
+          </div>
+        </div>
+        <button id="clearAllBtn" type="button" class="w-full py-2.5 rounded-xl font-medium text-xs text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer">
+          🗑️ 清空口袋清單
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none flex flex-col gap-2 items-center"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 30 個北北基景點與 90 道附近美食資料庫
+    // =========================================================================
+    const SPOTS_DATA = [
+      // ---------------- 台北市 (10) ----------------
+      {
+        id: 'tp-01',
+        city: '台北市',
+        district: '信義區',
+        name: '象山親山步道（六巨石）',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '拍攝台北101與信義區璀璨天際線的王者機位。',
+        bestTime: '17:30-22:00',
+        transport: '捷運象山站步行10分鐘至登山口，登頂約20分鐘。',
+        transportTag: '🚇 捷運可達',
+        tips: '石階較陡建議穿好走的運動鞋，攜帶飲用水與防蚊液；傍晚五點半前卡位可同時拍到藍調夕陽與百萬夜景。',
+        wikiQuery: '象山 (台北市)',
+        themeStyle: 'night-city',
+        foods: [
+          { name: '臨江街（通化）夜市「御品元冰火湯圓」', dish: '招牌桂花蜜酒釀冰火湯圓', price: '$80-100', note: '距象山車程約8分鐘・夜間營業' },
+          { name: '梁記滷味', dish: '臨江夜市必比登推薦乾滷味', price: '$100-200', note: '臨江街夜市口・17:30-00:30' },
+          { name: '竹村居酒屋', dish: '台劇《我可能不會愛你》場景，烤串配生啤', price: '$400-700', note: '松仁路巷弄・下山散步可達' }
+        ]
+      },
+      {
+        id: 'tp-02',
+        city: '台北市',
+        district: '士林區',
+        name: '陽明山文化大學後山（情人坡）',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '視野超廣角俯瞰整個大台北盆地燈海與淡水河夕陽。',
+        bestTime: '17:30-01:00',
+        transport: '騎車或開車上仰德大道轉光華路，或搭紅5公車至文化大學步行。',
+        transportTag: '🛵 騎車開車友善',
+        tips: '山區入夜風勢較強、氣溫比市區低 3-5 度，務必攜帶防風外套。假日仰德大道有交通管制。',
+        wikiQuery: '中國文化大學',
+        themeStyle: 'night-mountain',
+        foods: [
+          { name: '草山夜未眠景觀餐廳', dish: '旋轉木馬夜景餐廳，泡菜牛肉鍋與調酒', price: '$400-800', note: '東山路・建議提前訂位' },
+          { name: '屋頂上 The Top', dish: '峇里島風南洋景觀餐廳，合菜與燒烤', price: '$500-900', note: '凱旋路・人氣夜景名店' },
+          { name: '文化大學大孝門牛肉拌麵', dish: '學生激推高CP值蒜香牛肉拌麵', price: '$110-140', note: '文化大學周邊・平價飽足' }
+        ]
+      },
+      {
+        id: 'tp-03',
+        city: '台北市',
+        district: '文山區',
+        name: '貓空纜車與明德宮望遠亭',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '搭水晶車廂賞星光夜景，高點遠眺101與圓山飯店，茶香四溢。',
+        bestTime: '17:00-23:00',
+        transport: '捷運動物園站轉搭貓空纜車至貓空站，或開車騎車沿指南路三段上山。',
+        transportTag: '🚡 纜車／開車皆宜',
+        tips: '週一貓纜通常例行保養停駛，出發前請留意營運時間；夜晚泡茶聊天非常愜意。',
+        wikiQuery: '貓空纜車',
+        themeStyle: 'night-mountain',
+        foods: [
+          { name: '邀月茶坊', dish: '24小時營業戶外茶座，鐵觀音配港點與茶餐', price: '$300-500', note: '指南路三段・全天候營業' },
+          { name: '阿義師的大茶壺茶餐廳', dish: '必點茶葉炒飯、茶燻雞、翠玉茶蝦', price: '$400-600', note: '近貓空站・創意茶料理' },
+          { name: '貓空小木屋茶坊', dish: '夜景鬆餅與義式輕食', price: '$250-400', note: '戶外露台視野極佳' }
+        ]
+      },
+      {
+        id: 'tp-04',
+        city: '台北市',
+        district: '大同區',
+        name: '大稻埕碼頭貨櫃市集',
+        types: ['night', 'river'],
+        typeLabels: ['🌊 河景', '🌃 夜景'],
+        highlight: '淡水河畔絕美金橘夕陽，入夜後微風燈串與貨櫃酒吧超Chill。',
+        bestTime: '16:30-22:00',
+        transport: '捷運雙連站或北門站步行約12-15分鐘，五號水門進入；堤外設有汽機車停車場。',
+        transportTag: '🚇 捷運步行／有停車場',
+        tips: '建議 16:30 抵達先看淡水河日落，點杯調酒與炸物坐上貨櫃二樓吹晚風。',
+        wikiQuery: '大稻埕碼頭',
+        themeStyle: 'river-sunset',
+        foods: [
+          { name: '大稻埕貨櫃市集 PIER5', dish: '生啤調酒、泰式炸物、熱壓吐司', price: '$150-350', note: '五號水門內・16:00-22:00' },
+          { name: '慈聖宮廟前小吃「許仔豬腳麵線」', dish: '乳白清燉豬腳湯配乾麵線', price: '$130-180', note: '保安街・白天營業至傍晚前' },
+          { name: '延三夜市「大橋頭老牌筒仔米糕」', dish: '炭香米糕配鮮蚵豬肝湯', price: '$90-150', note: '延平北路三段・在地老字號' }
+        ]
+      },
+      {
+        id: 'tp-05',
+        city: '台北市',
+        district: '中山區',
+        name: '劍南山夜景觀景處',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '低難度秘境視角，可將台北101、美麗華摩天輪與松山機場起降一次同框。',
+        bestTime: '18:00-23:00',
+        transport: '捷運劍南路站步行約20-25分鐘上山，或騎車沿劍南路直達觀景處。',
+        transportTag: '🛵 騎車直達／捷運步行',
+        tips: '山路部分路段路燈較暗，建議結伴同行並攜帶手電筒；可先在大直買好鹽酥雞上山享用。',
+        wikiQuery: '劍南山',
+        themeStyle: 'night-city',
+        foods: [
+          { name: '大直「台灣第一家鹽酥雞」總店', dish: '傳奇宵夜炸物', price: '$120-250', note: '北安路・買上山配夜景首選' },
+          { name: '美麗華百樂園金色三麥與美食街', dish: '精釀啤酒、椒麻雞', price: '$400-700', note: '敬業三路・捷運劍南路站旁' },
+          { name: '大直愛弟豆花', dish: '在地人激推檸檬豆花與花生湯', price: '$55-75', note: '北安路巷內・清爽甜品' }
+        ]
+      },
+      {
+        id: 'tp-06',
+        city: '台北市',
+        district: '內湖區',
+        name: '碧山巖開漳聖王廟',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '內湖山頭無敵大景，免爬長階梯即可飽覽台北101、大直橋與基隆河燈火。',
+        bestTime: '17:30-21:30',
+        transport: '騎車或開車沿碧山路直達廟前停車場，或搭小2公車上山。',
+        transportTag: '🚗 開車騎車直達',
+        tips: '廟宇廣場約晚間 21:30 熄燈關門，請留意時間；白天可順遊旁邊的白石湖吊橋。',
+        wikiQuery: '碧山巖開漳聖王廟',
+        themeStyle: 'night-city',
+        foods: [
+          { name: '內湖737巷夜市「居和熹湯包」', dish: '爆汁小籠湯包與蒸餃', price: '$100-130', note: '內湖路一段737巷・排隊人氣店' },
+          { name: '豬大郎豬血糕', dish: '737巷排隊名店，超厚實花生粉豬血糕', price: '$45-55', note: '內湖路一段737巷・必吃銅板小吃' },
+          { name: '白石湖「穠舍田園咖啡」', dish: '近白石湖吊橋，手工披薩與草莓甜點', price: '$250-400', note: '碧山路・適合下午茶接夜景' }
+        ]
+      },
+      {
+        id: 'tp-07',
+        city: '台北市',
+        district: '信義區',
+        name: '台北101觀景台（89F / 101F）',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '台灣最高地標，360度全景落地窗俯瞰不夜城霓虹街道。',
+        bestTime: '17:00-21:00',
+        transport: '捷運台北101/世貿站4號出口直達，地下室設大型停車場。',
+        transportTag: '🚇 捷運直達／室內友善',
+        tips: '雨天或炎熱天氣的最佳室內賞景首選，建議提前線上購票省去排隊時間。',
+        wikiQuery: '台北101',
+        themeStyle: 'night-city',
+        foods: [
+          { name: '鼎泰豐 台北101店', dish: '經典18摺小籠包、排骨蛋炒飯', price: '$400-700', note: '台北101 B1・建議先抽號碼牌' },
+          { name: '甘牌燒味', dish: '米其林星級燒鴨與化皮乳豬', price: '$300-500', note: '台北101 B1・港式燒臘名店' },
+          { name: '信義區四四南村旁「好丘 Good Cho\'s」', dish: '手作貝果與精釀飲品', price: '$120-250', note: '松勤街・步行5分鐘可達' }
+        ]
+      },
+      {
+        id: 'tp-08',
+        city: '台北市',
+        district: '松山區',
+        name: '成美左岸河濱公園（彩虹橋）',
+        types: ['night', 'river'],
+        typeLabels: ['🌊 河景', '🌃 夜景'],
+        highlight: '鮮紅S型鋼構彩虹橋夜間光雕倒映基隆河面，緊鄰觀光夜市。',
+        bestTime: '18:00-23:30',
+        transport: '捷運松山站1號或5號出口步行約5分鐘經水門進入。',
+        transportTag: '🚇 捷運5分鐘即達',
+        tips: '非常推薦在饒河街夜市買好胡椒餅與小吃，直接穿過基四號疏散門到河岸草皮邊吃邊看橋景。',
+        wikiQuery: '彩虹橋 (臺北市)',
+        themeStyle: 'river-sunset',
+        foods: [
+          { name: '饒河街夜市「福州世祖胡椒餅」', dish: '炭烤酥脆外皮爆汁赤肉', price: '$65', note: '饒河夜市慈祐宮入口處・必排' },
+          { name: '陳董藥燉排骨', dish: '甘甜溫補藥膳排骨配滷肉飯', price: '$110-160', note: '饒河街夜市・米其林必比登推薦' },
+          { name: '東發號油飯麵線', dish: '百年老店清湯大腸蚵仔麵線與肉羹', price: '$80-150', note: '饒河街土地公廟旁・經典老店' }
+        ]
+      },
+      {
+        id: 'tp-09',
+        city: '台北市',
+        district: '北投區',
+        name: '關渡宮與關渡碼頭貨櫃市集',
+        types: ['night', 'river'],
+        typeLabels: ['🌊 河海交界', '🌃 夜景'],
+        highlight: '淡水河與基隆河交匯出海口落日，搭配關渡大橋紅色光雕夜景。',
+        bestTime: '16:30-22:00',
+        transport: '捷運關渡站步行約12分鐘，或騎車開車停放關渡宮周邊停車場。',
+        transportTag: '🚇 捷運步行／有停車場',
+        tips: '河岸自行車道平坦好走，適合傍晚騎 YouBike 吹風看夕陽，入夜後貨櫃市集氣氛絕佳。',
+        wikiQuery: '關渡宮',
+        themeStyle: 'river-sunset',
+        foods: [
+          { name: '關渡碼頭貨櫃市集', dish: '沖繩飯糰、精釀啤酒、現炸海鮮小點', price: '$150-300', note: '關渡棧橋碼頭・假日更熱鬧' },
+          { name: '關渡阿對雙胞胎', dish: '現炸酥香雙胞胎與芋頭餅', price: '$25-40', note: '關渡宮旁・排隊古早味點心' },
+          { name: '關渡宮周邊古早味鹹鴨蛋與知行路「關渡鵝肉」', dish: '鮮嫩煙燻鵝肉切盤', price: '$150-300', note: '知行路・在地老饕推薦' }
+        ]
+      },
+      {
+        id: 'tp-10',
+        city: '台北市',
+        district: '北投區',
+        name: '大屯山助航站觀景台',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '大台北最高賞夜景與秋季雲海琉璃光秘境，天清時可遠眺北海岸線。',
+        bestTime: '17:30-22:00',
+        transport: '開車或騎車至二子坪停車場後步行大屯山車道約30分鐘（車道禁止汽機車進入）。',
+        transportTag: '🚗 停車後步行30分',
+        tips: '海拔超過 1000 公尺，夜間極為寒冷且常起濃霧，務必攜帶保暖衣物與手電筒並確認能見度。',
+        wikiQuery: '大屯山',
+        themeStyle: 'night-mountain',
+        foods: [
+          { name: '竹子湖「冠宸食館」', dish: '必點白斬放山雞、酥炸牛蒡、免費續碗地瓜湯', price: '$350-500', note: '竹子湖路・建議中午或傍晚前造訪' },
+          { name: '青菜園', dish: '超人氣白斬雞與米粉湯，早點去才免排隊', price: '$300-450', note: '竹子湖路・陽明山必吃土雞' },
+          { name: '北投溫泉區「矮仔財滷肉飯」', dish: '北投市場排隊黑金滷肉飯', price: '$60-120', note: '北投中繼市場・早午餐時段營業' }
+        ]
+      },
+
+      // ---------------- 新北市 (10) ----------------
+      {
+        id: 'nt-01',
+        city: '新北市',
+        district: '瑞芳區',
+        name: '九份老街與基隆山步道',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '白天遠眺東北角深藍大海與基隆嶼，入夜紅燈籠點亮「黃金山城」神隱少女氛圍。',
+        bestTime: '15:00-21:00',
+        transport: '瑞芳火車站轉公車788/827/965，或由台北捷運北門/忠孝復興搭965/1062直達。',
+        transportTag: '🚌 公車直達／山城步道',
+        tips: '老街店家多在 19:30-20:00 陸續打烊，建議下午三點先逛老街吃美食，傍晚再賞紅燈籠與海灣夜景。',
+        wikiQuery: '九份',
+        themeStyle: 'both-gold',
+        foods: [
+          { name: '阿柑姨芋圓', dish: '必吃現煮綜合芋圓，店內座位直面無敵海景', price: '$55', note: '豎崎路5號・九份必吃地標' },
+          { name: '阿蘭草仔粿', dish: '菜脯米與紅豆口味軟Q不黏牙', price: '$20', note: '基山街90號・現做排隊名店' },
+          { name: '阿妹茶樓', dish: '經典紅燈籠木造茶館品烏龍茶與傳統茶點', price: '$300-400', note: '豎崎路・拍夜景絕佳角度' }
+        ]
+      },
+      {
+        id: 'nt-02',
+        city: '新北市',
+        district: '瑞芳區',
+        name: '水湳洞陰陽海與十三層遺址',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '白天欣賞金黃與蔚藍交織的陰陽海奇景，晚間18:00-21:00點亮十三層遺址與C型彎車軌。',
+        bestTime: '16:00-21:00',
+        transport: '台2線濱海公路水湳洞停車場旁，或由瑞芳站搭856台灣好行黃金福隆線。',
+        transportTag: '🚗 濱海公路直達',
+        tips: '十三層遺址點燈時間為每晚 18:00-21:00，水湳洞停車場是拍攝點燈全景最安全寬廣的位置。',
+        wikiQuery: '水湳洞選煉廠遺址',
+        themeStyle: 'both-gold',
+        foods: [
+          { name: '甜蜜屋 Home Sweet Home', dish: '隱藏山城的加拿大主廚手作肉桂捲與披薩', price: '$250-450', note: '水湳洞洞頂路・建議預約' },
+          { name: '山城食堂', dish: '水湳洞遊客中心旁，天然酵母烤饅頭與手沖咖啡', price: '$120-220', note: '面海景觀座位・超療癒' },
+          { name: '金瓜石白帶魚米粉湯', dish: '勸濟堂周邊鮮甜現炸白帶魚配粗米粉', price: '$120-180', note: '祈堂老街・在地特色海味' }
+        ]
+      },
+      {
+        id: 'nt-03',
+        city: '新北市',
+        district: '淡水區',
+        name: '淡水漁人碼頭與情人橋',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '台灣經典落日海景木棧道，傍晚情人橋點亮變色光雕，海風浪漫迷人。',
+        bestTime: '16:30-21:30',
+        transport: '淡海輕軌「淡水漁人碼頭站」步行約5分鐘，或由淡水老街搭渡輪直達。',
+        transportTag: '🚊 輕軌／渡輪直達',
+        tips: '推薦先逛淡水老街吃阿給，再搭渡輪前往漁人碼頭看夕陽與情人橋光雕，體驗最完整。',
+        wikiQuery: '淡水漁人碼頭',
+        themeStyle: 'both-sea',
+        foods: [
+          { name: '淡水文化阿給', dish: '老字號冬粉吸飽甜辣醬配魚丸湯', price: '$85-100', note: '真理街・周杰倫套餐名店' },
+          { name: '半坪屋手工糯米腸', dish: '老街巷口人氣炭烤糯米腸與豬腸湯', price: '$90-140', note: '中正路・淡水渡船頭旁' },
+          { name: '海風餐廳', dish: '老字號現炒螃蟹與淡水特色海鮮合菜', price: '$400-700', note: '中正路・聚餐推薦' }
+        ]
+      },
+      {
+        id: 'nt-04',
+        city: '新北市',
+        district: '中和區',
+        name: '中和烘爐地南山福德宮',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '24小時開放的百萬夜景聖地，巨大土地公神像與俯瞰大台北盆地無敵視野。',
+        bestTime: '18:00-02:00',
+        transport: '騎車開車沿興南路二段399巷直達立體停車場，步行爬石階或從財神殿上行。',
+        transportTag: '🛵 24H開放／有停車場',
+        tips: '上山髮夾彎較多請放慢車速；參拜完可至正殿前平台欣賞完整台北盆地與 101 夜景。',
+        wikiQuery: '烘爐地南山福德宮',
+        themeStyle: 'night-city',
+        foods: [
+          { name: '興南夜市「唐老鴨滷味」', dish: '中和夜衝必吃重口味冷滷味', price: '$100-200', note: '南勢角捷運站旁・宵夜首選' },
+          { name: '華新街緬甸街「雲南婆婆滇緬小吃」', dish: '招牌印度鬆餅、椒麻雞、紹子麵', price: '$100-180', note: '華新街・特色異國美食' },
+          { name: '阿公麵', dish: '中和隱藏版古早味乾麵配餛飩湯', price: '$80-120', note: '中和在地人激推平價麵店' }
+        ]
+      },
+      {
+        id: 'nt-05',
+        city: '新北市',
+        district: '雙溪區・瑞芳區交界',
+        name: '不厭亭（102縣道寂寞公路）',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '一面眺望雙溪山谷、一面遠眺瑞芳海景，夜晚更是無光害觀星與拍車軌秘境。',
+        bestTime: '16:00-22:00',
+        transport: '建議騎車或開車沿102縣道（瑞雙公路）行駛，路邊可臨停欣賞。',
+        transportTag: '🚗 騎車開車限定',
+        tips: '秋冬芒草季極美；夜間無路燈且偶有山嵐濃霧，行車與拍照務必注意來車安全。',
+        wikiQuery: '不厭亭',
+        themeStyle: 'both-gold',
+        foods: [
+          { name: '瑞芳美食廣場「豐味肉羹」', dish: '鮮甜赤肉羹與魷魚羹', price: '$65-90', note: '瑞芳火車站對面・上山前補給' },
+          { name: '華記龍鳳腿', dish: '瑞芳車站前現炸外酥內嫩龍鳳腿', price: '$15-20/支', note: '民生街・必吃銅板小吃' },
+          { name: '雙溪海山餅店', dish: '在地排隊名產寒天布丁蛋糕與綠豆椪', price: '$120-200', note: '雙溪區中華路・人氣伴手禮' }
+        ]
+      },
+      {
+        id: 'nt-06',
+        city: '新北市',
+        district: '瑞芳區',
+        name: '鼻頭角步道（稜谷線）',
+        types: ['sea'],
+        typeLabels: ['🌊 海景'],
+        highlight: '有「台版萬里長城」美稱，沿山稜線漫步坐擁360度太平洋海景與海蝕平台。',
+        bestTime: '08:00-17:30',
+        transport: '台2線鼻頭漁港停車場，或搭台灣好行856、基隆客運791至鼻頭角站。',
+        transportTag: '🚌 公車可達／海景步道',
+        tips: '步道全程無太多遮蔭，夏季請做好防曬與補水；走完一圈約 1.5 至 2 小時。',
+        wikiQuery: '鼻頭角',
+        themeStyle: 'sea-blue',
+        foods: [
+          { name: '鼻頭阿珠老店活海鮮', dish: '必點飛魚卵煎蛋、活龍蝦、海菜炒蛋', price: '$400-700', note: '鼻頭路・東北角老字號海產' },
+          { name: '聽濤營區咖啡廳', dish: '廢棄軍營改建海景迷彩咖啡，邊喝冰拿鐵邊看海', price: '$150-250', note: '步道中段・絕美打卡點' },
+          { name: '鼻頭港小卷米粉', dish: '現撈鮮甜小卷與芋頭米粉湯', price: '$120-160', note: '鼻頭漁港旁・平價鮮甜' }
+        ]
+      },
+      {
+        id: 'nt-07',
+        city: '新北市',
+        district: '萬里區',
+        name: '野柳地質公園與維納斯海岸',
+        types: ['sea'],
+        typeLabels: ['🌊 海景'],
+        highlight: '世界級女王頭海蝕奇岩，緊鄰全台最美海岸線「維納斯海岸」欣賞湛藍海天。',
+        bestTime: '08:30-18:00',
+        transport: '由台北車站搭國光客運1815至野柳站，或騎車開車沿台2線直達。',
+        transportTag: '🚌 客運直達／有停車場',
+        tips: '建議上午逛野柳地質公園，中午直接到旁邊的龜吼漁港大啖萬里蟹，下午沿維納斯海岸散步。',
+        wikiQuery: '野柳',
+        themeStyle: 'sea-blue',
+        foods: [
+          { name: '龜吼漁夫市集', dish: '秋季必吃清蒸萬里蟹：花蟹、三點蟹、石蟳', price: '$400-800', note: '漁澳路・現撈代客料理' },
+          { name: '三明美食', dish: '超人氣花壽司、生魚片與現炒海鮮', price: '$350-600', note: '漁澳路・排隊海鮮名店' },
+          { name: '阿嬌萬里蟹', dish: '平價海味熱炒與清蒸肥美螃蟹', price: '$400-700', note: '龜吼漁港對面・CP值高' }
+        ]
+      },
+      {
+        id: 'nt-08',
+        city: '新北市',
+        district: '三芝區・石門區',
+        name: '淺水灣・白沙灣與富貴角燈塔',
+        types: ['sea'],
+        typeLabels: ['🌊 海景'],
+        highlight: '北海岸綿延貝殼白沙灘與台灣極北黑白條紋燈塔，看夕陽沈入海平面超療癒。',
+        bestTime: '14:00-19:00',
+        transport: '淡水捷運站轉乘862/863公車，或騎車開車沿台2線淡金公路串遊。',
+        transportTag: '🚗 淡金公路兜風首選',
+        tips: '下午先在淺水灣喝海景咖啡，傍晚前往富貴角燈塔步道看日落，順道去富基漁港吃海鮮晚餐。',
+        wikiQuery: '富貴角燈塔',
+        themeStyle: 'sea-blue',
+        foods: [
+          { name: '富基漁港代客料理', dish: '墨西哥帽市集現挑活龍蝦、萬里蟹現場清蒸', price: '$500-900', note: '石門區楓林路・新鮮活海鮮' },
+          { name: '淺水灣「公雞咖啡 Le Coq」', dish: '超熱門南洋海景咖啡廳，水果茶與海景座位', price: '$200-350', note: '三芝北勢子・夕陽景觀第一排' },
+          { name: '石門劉家肉粽', dish: '北部粽、蛋黃粽與熱呼呼魚丸湯', price: '$60-120', note: '石門台2線旁・北海岸必買' }
+        ]
+      },
+      {
+        id: 'nt-09',
+        city: '新北市',
+        district: '五股區',
+        name: '五股水碓觀景公園',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '十層階梯式景觀公園，第6層設有情侶高腳椅看大台北夜景，第7層為賞飛機絕佳視角。',
+        bestTime: '18:00-23:00',
+        transport: '騎車開車至五股外寮路停車場，或搭公車801/803/805至水碓站步行上坡。',
+        transportTag: '🛵 騎車開車友善',
+        tips: '公園步道整理完善且有路燈，第 6 層的「看景情人座」非常適合情侶約會。',
+        wikiQuery: '水碓觀景公園',
+        themeStyle: 'night-city',
+        foods: [
+          { name: '五股成泰路「老牌臭豆腐蚵仔麵線」', dish: '酥脆臭豆腐搭濃郁大腸麵線', price: '$100-130', note: '成泰路・在地人氣晚餐' },
+          { name: '五股「天外天」或成泰路宵夜炭烤鹽酥雞', dish: '看夜景前必買外帶宵夜', price: '$120-200', note: '成泰路周邊・外帶上山首選' },
+          { name: '五股古早味魯肉飯與赤肉湯', dish: '在地人氣平價小吃', price: '$80-120', note: '成泰路・銅板美食' }
+        ]
+      },
+      {
+        id: 'nt-10',
+        city: '新北市',
+        district: '三峽區',
+        name: '三峽鳶山（鳶山大鐘與觀景崖）',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '開車騎車至大鐘旁僅需步行5分鐘即可俯瞰大漢溪、國道三號S型車軌與百萬夜景。',
+        bestTime: '17:00-22:00',
+        transport: '由三峽老街旁仁愛街轉鳶峰路上山（山路較窄請小心駕駛）。',
+        transportTag: '🛵 建議騎車／開車小心會車',
+        tips: '鳶峰路部分路段僅容一車通行，建議騎車或技術純熟者開車；觀景崖無護欄，夜間拍照務必注意腳步安全。',
+        wikiQuery: '鳶山',
+        themeStyle: 'night-mountain',
+        foods: [
+          { name: '福美軒餅舖', dish: '三峽金牛角創始老店，剛出爐酥香滿溢', price: '$30/個', note: '信義街・三峽必買伴手禮' },
+          { name: '東道飲食亭', dish: '復古懷舊裝潢，厚實酥脆古早味排骨飯', price: '$130-160', note: '仁愛街・三峽老街旁' },
+          { name: '鄭記古早味豬血糕', dish: '三峽老街必排軟糯花生香菜豬血糕', price: '$30', note: '民權街・平價排隊美食' }
+        ]
+      },
+
+      // ---------------- 基隆市 (10) ----------------
+      {
+        id: 'kl-01',
+        city: '基隆市',
+        district: '中正區',
+        name: '潮境公園與望幽谷（忘憂谷）',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '飛天掃帚海景地標與V型山谷白色步道，白天看基隆嶼湛藍海面，夜晚賞海上點點漁火。',
+        bestTime: '15:00-21:00',
+        transport: '搭台鐵深澳線至海科館站，或由基隆車站搭103公車，亦設有大型停車場。',
+        transportTag: '🚆 台鐵／公車／大型停車場',
+        tips: '下午先走望幽谷白色稜線步道，傍晚到潮境公園看夕陽與九份山城點燈，風景絕美。',
+        wikiQuery: '潮境公園',
+        themeStyle: 'both-sea',
+        foods: [
+          { name: '希臘天空景觀餐廳', dish: '坐擁八斗子海景，義式燉飯與海鮮焗烤', price: '$350-550', note: '北寧路潮境公園內' },
+          { name: '望海巷石頭火鍋', dish: '漁港旁超高人氣現炒沙茶石頭火鍋配現撈海鮮', price: '$400-650', note: '北寧路・建議先訂位' },
+          { name: '春興水餃店', dish: '八斗子排隊老店，一顆顆小巧鮮甜的韭菜水餃配酸辣湯', price: '$100-150', note: '環港街・在地人最愛' }
+        ]
+      },
+      {
+        id: 'kl-02',
+        city: '基隆市',
+        district: '中正區',
+        name: '正濱漁港彩色屋與和平島地質公園',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '「台版威尼斯」彩色屋倒映港面，白天暢遊和平島海蝕地質與海水泳池，夜晚漁港光影靜謐迷人。',
+        bestTime: '10:00-21:00',
+        transport: '基隆車站搭101/102公車至正濱路口或和平島公園站，騎車開車約10分鐘。',
+        transportTag: '🚌 公車直達／騎車10分',
+        tips: '想吃涂大的吉古拉建議上午或中午前抵達，常提早完售；彩色屋對面觀景平台是最佳拍點。',
+        wikiQuery: '正濱漁港',
+        themeStyle: 'both-sea',
+        foods: [
+          { name: '涂大的吉古拉', dish: '正濱漁港現點現烤手工炭烤魚漿吉古拉，每日限量', price: '$30', note: '正濱路・賣完為止' },
+          { name: '阿根納原味餐廳', dish: '正濱漁港對面，原住民風味石板烤肉與鮮魚', price: '$300-500', note: '正濱路・特色聚餐' },
+          { name: '和平島「二嫂的店」或藍媽媽青苔水餃', dish: '基隆限定海味青苔水餃與小卷米粉', price: '$120-200', note: '和平島・必吃在地限定' }
+        ]
+      },
+      {
+        id: 'kl-03',
+        city: '基隆市',
+        district: '仁愛區',
+        name: '獅球嶺砲台觀景台',
+        types: ['night'],
+        typeLabels: ['🌃 夜景'],
+        highlight: '昔日基隆八景「獅嶺匝雲」，俯瞰基隆港全景、基隆嶼與國道一號起點車流光軌。',
+        bestTime: '17:30-22:30',
+        transport: '騎車或開車經獅球路至平安宮附近停車，步行階梯約10分鐘即可登頂。',
+        transportTag: '🛵 騎車開車後步行10分',
+        tips: '離基隆廟口夜市極近，很適合吃完廟口小吃後上山吹風看港都車軌夜景。',
+        wikiQuery: '獅球嶺砲臺',
+        themeStyle: 'night-city',
+        foods: [
+          { name: '基隆廟口夜市「吳記螃蟹羹＆油飯」', dish: '料多鮮甜螃蟹羹配香氣逼人油飯', price: '$110', note: '仁三路第5攤・廟口必吃' },
+          { name: '仁愛市場二樓「加園壽司」', dish: '在地人激推平價厚切生魚片與握壽司', price: '$250-450', note: '愛三路仁愛市場2F・午間至傍晚' },
+          { name: '基隆廟口「天一香肉羹順」', dish: '百年滷肉飯與赤肉羹', price: '$80-120', note: '仁三路第31攤・銅板美味' }
+        ]
+      },
+      {
+        id: 'kl-04',
+        city: '基隆市',
+        district: '中山區',
+        name: '虎仔山 KEELUNG 基隆地標觀景台',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '基隆版好萊塢彩色霓虹大字，近距離俯瞰郵輪停靠基隆港與港都夜景，設有雙人浪漫座位。',
+        bestTime: '17:00-23:00',
+        transport: '由基隆車站沿虎仔山迴車塔騎車開車直達太平國小旁，或步行緩坡約15-20分鐘。',
+        transportTag: '🛵 迴車塔直達／步行可達',
+        tips: '旁邊的「太平青鳥書店」白天可喝咖啡看海，入夜後地標亮燈與港區郵輪倒影非常壯觀。',
+        wikiQuery: '虎仔山',
+        themeStyle: 'both-gold',
+        foods: [
+          { name: '孝三路「天天鮮排骨飯」', dish: '超厚實酥炸排骨配半熟荷包蛋與蝦仁', price: '$110-140', note: '孝三路巷內・排隊名店' },
+          { name: '孝三路「長腳麵食」', dish: '古早味豬腳乾麵與扁食湯', price: '$90-130', note: '孝三路・在地老字號' },
+          { name: '廖媽媽珍珠奶茶專賣鋪', dish: '藏身二樓的基隆30年古早味黑糖珍奶', price: '$50-65', note: '孝三路・近基隆火車站' }
+        ]
+      },
+      {
+        id: 'kl-05',
+        city: '基隆市',
+        district: '中正區',
+        name: '基隆中正公園（大佛禪院與主普壇）',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '基隆最親民夜景後花園，白色巨型觀音像廣場飽覽港區、和平島與對面山頭KEELUNG地標。',
+        bestTime: '16:30-22:30',
+        transport: '從基隆市區信二路或壽山路騎車開車約5分鐘直達山頂停車場。',
+        transportTag: '🚗 5分鐘直達山頂停車場',
+        tips: '可順道搭乘「基隆塔」電梯直達主普壇，免爬坡輕鬆飽覽基隆港山海全景。',
+        wikiQuery: '基隆中正公園',
+        themeStyle: 'both-gold',
+        foods: [
+          { name: '阿華炒麵', dish: '基隆宵夜王者，必點什錦咖哩炒麵', price: '$95-110', note: '愛四路・越晚越多人排隊' },
+          { name: '紀家豬腳原汁專家', dish: '廟口名店，乳白濃郁清燉豬腳湯配麵線', price: '$200-350', note: '愛四路・溫潤滋補宵夜' },
+          { name: '沈記泡泡冰', dish: '廟口現打綿密花生花豆泡泡冰', price: '$55-65', note: '仁三路第37攤・餐後甜點' }
+        ]
+      },
+      {
+        id: 'kl-06',
+        city: '基隆市',
+        district: '仁愛區',
+        name: '海洋廣場與東岸商場空中跑道',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '全台唯一海景空中藍色PU跑道，與港邊木棧道近距離欣賞巨型郵輪與港都霓虹倒影。',
+        bestTime: '17:00-23:00',
+        transport: '基隆火車站出站步行3-5分鐘即達，東岸商場地下設大型汽機車停車場。',
+        transportTag: '🚆 火車站步行3分鐘',
+        tips: '搭火車來基隆最無腦的第一站，白天有機會看到老鷹（黑鳶）在港面盤旋俯衝。',
+        wikiQuery: '基隆海洋廣場',
+        themeStyle: 'both-sea',
+        foods: [
+          { name: '朱添鮮魚號', dish: '崁仔頂旁深夜排隊生魚片，鮭魚腹超厚切', price: '$200-400', note: '仁四路・深夜限定鮮味' },
+          { name: '炭烤三明治與阿本燒賣', dish: '基隆港邊必吃炭烤豬排蛋吐司與大顆魚漿燒賣', price: '$60-120', note: '忠二路／仁三路・經典小吃' },
+          { name: '丸角自轉生活咖啡', dish: '巷弄人氣咖啡，必吃甜不辣香腸三明治', price: '$180-280', note: '孝二路・文青歇腳處' }
+        ]
+      },
+      {
+        id: 'kl-07',
+        city: '基隆市',
+        district: '安樂區',
+        name: '外木山濱海廊道與大武崙澳底沙灘',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '基隆最長天然海岸線與細軟金色沙灘，傍晚賞夕陽映照海面與漁船星光。',
+        bestTime: '15:00-21:00',
+        transport: '騎車開車沿湖海路行駛，沿線設有多處海景觀景停車區，或搭基隆公車305。',
+        transportTag: '🚗 濱海兜風／多處停車區',
+        tips: '沿著 5 公里長的湖海路散步或騎車超級舒壓，傍晚常有行動咖啡車停靠路邊。',
+        wikiQuery: '外木山',
+        themeStyle: 'both-sea',
+        foods: [
+          { name: '私人島嶼 Mykonos 景觀餐廳', dish: '地中海藍白風格海景餐廳，義大利麵與海味排餐', price: '$350-600', note: '湖海路一段・浪漫約會推薦' },
+          { name: '益心居龍蝦麻糬', dish: '外木山獨特海味伴手禮，包入龍蝦肉與花生粉的鹹甜麻糬', price: '$55/顆', note: '湖海路一段・特色必買' },
+          { name: '海龍珠活海鮮餐廳', dish: '在地人氣平價海鮮桌菜，白蝦、炸鰻魚必點', price: '$400-700', note: '基金三路・聚餐超高CP值' }
+        ]
+      },
+      {
+        id: 'kl-08',
+        city: '基隆市',
+        district: '中山區',
+        name: '白米甕砲台與佛手洞',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '四座半圓砲座與三根協和電廠大煙囪成電影感海景，夜晚登高俯瞰海上漁火，順遊天然海蝕佛手洞。',
+        bestTime: '15:00-21:00',
+        transport: '騎車開車沿光華路直上砲台停車場，或搭基隆公車301至太白莊站步行。',
+        transportTag: '🛵 騎車開車直達停車場',
+        tips: '佛手洞與仙洞巖適合白天探索（洞內濕滑請穿止滑鞋），傍晚再開上白米甕砲台看日落與海面漁火。',
+        wikiQuery: '白米甕砲臺',
+        themeStyle: 'both-sea',
+        foods: [
+          { name: '流浪頭米粉湯', dish: '在地老饕激推，大骨濃湯粗米粉配吉古拉與黑白切', price: '$80-130', note: '中華路・暖胃古早味' },
+          { name: '仙洞巖旁阿華古早味小吃', dish: '乾麵、餛飩湯與海產小菜', price: '$80-140', note: '仁安街・順遊必吃' },
+          { name: '基隆西岸碼頭周邊「西六號碼頭麵店」', dish: '古早味烏醋乾麵配綜合湯', price: '$75-110', note: '中山二路・在地排隊麵店' }
+        ]
+      },
+      {
+        id: 'kl-09',
+        city: '基隆市',
+        district: '中正區',
+        name: '容軒步道景觀平台',
+        types: ['sea', 'night'],
+        typeLabels: ['🌊 海景', '🌃 夜景'],
+        highlight: '全長僅400公尺、10分鐘輕鬆攻頂的360度環景秘境，俯瞰八斗子漁港、長潭里漁港與潮境公園山海夜景。',
+        bestTime: '16:30-21:00',
+        transport: '台鐵海科館站旁北寧路446巷步行進入，周邊可停海科館區域探索館停車場。',
+        transportTag: '🚆 台鐵海科館站旁',
+        tips: 'CP值極高的輕鬆級步道，幾乎免流汗就能享受 360 度無死角海港與山城夜景。',
+        wikiQuery: '八斗子',
+        themeStyle: 'both-gold',
+        foods: [
+          { name: '藻樂趣海藻創意美食', dish: '海科館周邊限定飛魚卵與海藻火鍋', price: '$320-480', note: '北寧路海科館旁・特色鍋物' },
+          { name: '長潭里漁港小卷米粉', dish: '現煮鮮甜東北角小卷配芋頭米粉', price: '$130-170', note: '漁港周邊・現撈海味' },
+          { name: '八斗子「女巫咖啡」或漁港周邊現撈海鮮熱炒', dish: '海港微風配咖啡或現炒海鮮', price: '$250-500', note: '八斗子漁港周邊' }
+        ]
+      },
+      {
+        id: 'kl-10',
+        city: '基隆市',
+        district: '安樂區',
+        name: '情人湖公園與大武崙砲台',
+        types: ['sea'],
+        typeLabels: ['🌊 海景'],
+        highlight: '漫步翠綠環湖吊橋後登上大武崙砲台老城牆，居高臨下將大武崙沙灘、外木山海岸與基隆嶼一次收進眼底。',
+        bestTime: '09:00-18:00',
+        transport: '騎車開車沿基金一路208巷直達情人湖或大武崙砲台停車場，或搭公車509。',
+        transportTag: '🚗 雙停車場直達',
+        tips: '先走情人湖環湖步道與吊橋，再沿登山步道（或開車2分鐘）上大武崙砲台看無敵海景。',
+        wikiQuery: '大武崙砲臺',
+        themeStyle: 'sea-blue',
+        foods: [
+          { name: '安樂市場「菜頭滷與手工米苔目」', dish: '基隆超人氣傳統早午餐市場美食', price: '$70-120', note: '安一路・上午時段必吃' },
+          { name: '大武崙「老船長平價海鮮」', dish: '現撈活海鮮熱炒與酥炸軟絲', price: '$350-600', note: '基金一路・新鮮實惠' },
+          { name: '基金一路「廣海食堂」或大武崙石頭火鍋', dish: '逛完海邊吃熱呼呼鍋物', price: '$350-550', note: '基金一路・聚餐推薦' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 精選 4 條北北基串聯推薦路線
+    // =========================================================================
+    const ROUTES_DATA = [
+      {
+        id: 'route-1',
+        title: '台北百萬夜景微醺線',
+        badge: '台北市・夜景河景',
+        duration: '16:30 - 23:00',
+        desc: '從淡水河夕陽貨櫃酒吧開場，一路收集台北101璀璨天際線，最後以夜市胡椒餅或居酒屋微醺收尾。',
+        spotIds: ['tp-04', 'tp-01', 'tp-08']
+      },
+      {
+        id: 'route-2',
+        title: '東北角黃金山城海景線',
+        badge: '新北市・山海雙享',
+        duration: '10:30 - 21:00',
+        desc: '白天走訪台版萬里長城鼻頭角，下午看陰陽海與九份海景吃芋圓，入夜賞十三層遺址點燈與不厭亭星空。',
+        spotIds: ['nt-06', 'nt-02', 'nt-01', 'nt-05']
+      },
+      {
+        id: 'route-3',
+        title: '北海岸夕陽吃蟹海景線',
+        badge: '新北市・極致海景',
+        duration: '10:00 - 20:30',
+        desc: '沿台2線暢遊野柳奇岩與龜吼萬里蟹，午後在淺水灣喝海景咖啡、富貴角看日落，晚上漫步淡水情人橋。',
+        spotIds: ['nt-07', 'nt-08', 'nt-03']
+      },
+      {
+        id: 'route-4',
+        title: '基隆港都山海夜衝線',
+        badge: '基隆市・港都美食',
+        duration: '13:00 - 23:00',
+        desc: '正濱彩色屋吃現烤吉古拉，潮境公園看湛藍大海，入夜登虎仔山俯瞰基隆港郵輪，最後衝廟口與崁仔頂吃宵夜。',
+        spotIds: ['kl-02', 'kl-01', 'kl-04', 'kl-06']
+      }
+    ];
+
+    // =========================================================================
+    // 3. 狀態管理與 LocalStorage
+    // =========================================================================
+    const STORAGE_FAV_KEY = 'bbk_travel_favorites_v1';
+    const STORAGE_THEME_KEY = 'bbk_travel_theme_v1';
+
+    let state = {
+      city: 'all',
+      type: 'all',
+      search: '',
+      favorites: [],
+      theme: 'dark'
+    };
+
+    // 載入 LocalStorage
+    function loadSavedState() {
+      try {
+        const savedFavs = JSON.parse(localStorage.getItem(STORAGE_FAV_KEY) || '[]');
+        if (Array.isArray(savedFavs)) {
+          state.favorites = savedFavs.filter(id => SPOTS_DATA.some(s => s.id === id));
+        }
+        const savedTheme = localStorage.getItem(STORAGE_THEME_KEY);
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          state.theme = savedTheme;
+        }
+      } catch (e) {
+        console.warn('LocalStorage read error:', e);
+      }
+    }
+
+    function saveFavorites() {
+      try {
+        localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(state.favorites));
+      } catch (e) {
+        console.warn('LocalStorage write error:', e);
+      }
+    }
+
+    // =========================================================================
+    // 4. 漸層背景與 SVG 地標插畫（零破圖保底視覺）
+    // =========================================================================
+    function getHeaderVisual(themeStyle) {
+      const styles = {
+        'night-city': {
+          gradient: 'from-slate-900 via-indigo-950 to-amber-900/80',
+          svg: `<svg viewBox="0 0 400 180" class="w-full h-full opacity-45" preserveAspectRatio="xMidYMax slice">
+            <circle cx="330" cy="38" r="14" fill="#FDE68A" opacity="0.85"/>
+            <circle cx="80" cy="30" r="1.5" fill="#fff"/><circle cx="150" cy="22" r="2" fill="#fff"/><circle cx="240" cy="40" r="1.5" fill="#fff"/>
+            <path d="M0 180 L0 125 L35 125 L35 95 L65 95 L65 130 L105 130 L105 80 L135 80 L135 120 L175 120 L175 45 L186 22 L197 45 L197 120 L235 120 L235 90 L270 90 L270 132 L315 132 L315 102 L355 102 L355 135 L400 135 L400 180 Z" fill="#0F172A"/>
+            <rect x="182" y="55" width="8" height="4" fill="#F59E0B"/><rect x="182" y="68" width="8" height="4" fill="#F59E0B"/><rect x="182" y="81" width="8" height="4" fill="#F59E0B"/>
+            <rect x="112" y="92" width="6" height="4" fill="#38BDF8"/><rect x="122" y="102" width="6" height="4" fill="#F59E0B"/><rect x="245" y="102" width="7" height="4" fill="#38BDF8"/>
+          </svg>`
+        },
+        'night-mountain': {
+          gradient: 'from-slate-950 via-blue-950 to-amber-950/80',
+          svg: `<svg viewBox="0 0 400 180" class="w-full h-full opacity-45" preserveAspectRatio="xMidYMax slice">
+            <circle cx="70" cy="35" r="12" fill="#FDE68A" opacity="0.8"/>
+            <circle cx="190" cy="25" r="1.5" fill="#fff"/><circle cx="260" cy="45" r="2" fill="#fff"/><circle cx="340" cy="28" r="1.5" fill="#fff"/>
+            <path d="M0 180 L0 120 Q90 60 180 115 T400 95 L400 180 Z" fill="#0F172A"/>
+            <path d="M0 180 L0 145 Q130 105 260 145 T400 130 L400 180 Z" fill="#1E293B"/>
+            <circle cx="140" cy="152" r="2" fill="#F59E0B"/><circle cx="155" cy="156" r="1.8" fill="#FBBF24"/><circle cx="170" cy="150" r="2" fill="#F59E0B"/><circle cx="210" cy="158" r="2" fill="#38BDF8"/>
+          </svg>`
+        },
+        'river-sunset': {
+          gradient: 'from-indigo-950 via-rose-900/75 to-amber-600/80',
+          svg: `<svg viewBox="0 0 400 180" class="w-full h-full opacity-50" preserveAspectRatio="xMidYMax slice">
+            <circle cx="200" cy="108" r="28" fill="#F59E0B" opacity="0.85"/>
+            <path d="M0 120 Q100 95 200 118 T400 112 L400 180 L0 180 Z" fill="#0F172A"/>
+            <path d="M40 120 Q200 65 360 120" stroke="#F43F5E" stroke-width="4" fill="none"/>
+            <line x1="0" y1="142" x2="400" y2="142" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="18 12" opacity="0.6"/>
+            <line x1="20" y1="158" x2="380" y2="158" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="22 14" opacity="0.6"/>
+          </svg>`
+        },
+        'sea-blue': {
+          gradient: 'from-sky-900 via-cyan-800 to-teal-700',
+          svg: `<svg viewBox="0 0 400 180" class="w-full h-full opacity-45" preserveAspectRatio="xMidYMax slice">
+            <circle cx="320" cy="42" r="18" fill="#FEF08A" opacity="0.9"/>
+            <path d="M0 115 Q80 95 160 115 T320 115 T400 115 L400 180 L0 180 Z" fill="#0369A1"/>
+            <path d="M0 138 Q90 122 180 138 T360 138 T400 138 L400 180 L0 180 Z" fill="#0C4A6E"/>
+            <path d="M250 112 L270 72 L290 112 Z" fill="#0F172A" opacity="0.7"/>
+          </svg>`
+        },
+        'both-sea': {
+          gradient: 'from-slate-900 via-sky-900 to-cyan-700/80',
+          svg: `<svg viewBox="0 0 400 180" class="w-full h-full opacity-45" preserveAspectRatio="xMidYMax slice">
+            <circle cx="95" cy="45" r="16" fill="#FDE68A" opacity="0.85"/>
+            <path d="M0 122 Q100 95 200 122 T400 115 L400 180 L0 180 Z" fill="#0C4A6E"/>
+            <path d="M0 146 Q100 132 200 146 T400 140 L400 180 L0 180 Z" fill="#0F172A"/>
+            <circle cx="290" cy="128" r="2.5" fill="#F59E0B"/><circle cx="310" cy="132" r="2" fill="#38BDF8"/><circle cx="330" cy="126" r="2.5" fill="#F59E0B"/>
+          </svg>`
+        },
+        'both-gold': {
+          gradient: 'from-slate-900 via-amber-900/75 to-sky-900',
+          svg: `<svg viewBox="0 0 400 180" class="w-full h-full opacity-45" preserveAspectRatio="xMidYMax slice">
+            <circle cx="315" cy="40" r="15" fill="#FBBF24" opacity="0.85"/>
+            <path d="M0 180 L0 110 Q110 50 220 115 T400 105 L400 180 Z" fill="#0F172A"/>
+            <circle cx="90" cy="120" r="3" fill="#F59E0B"/><circle cx="115" cy="132" r="3" fill="#EF4444"/><circle cx="140" cy="124" r="3" fill="#F59E0B"/>
+            <line x1="220" y1="152" x2="390" y2="152" stroke="#38BDF8" stroke-width="2" stroke-dasharray="16 10" opacity="0.6"/>
+          </svg>`
+        }
+      };
+      return styles[themeStyle] || styles['both-sea'];
+    }
+
+    // 動態載入 Wikipedia 真實景點照片（失敗則平滑保留 SVG 漸層，絕無破圖）
+    const wikiImageCache = {};
+    async function fetchWikiImage(query, imgEl) {
+      if (!query || !imgEl) return;
+      if (wikiImageCache[query] !== undefined) {
+        if (wikiImageCache[query]) {
+          imgEl.src = wikiImageCache[query];
+        }
+        return;
+      }
+      try {
+        const url = `https://zh.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(query)}&prop=pageimages&format=json&pithumbsize=700&origin=*`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+        const pages = data?.query?.pages || {};
+        const firstPage = Object.values(pages)[0];
+        const thumbUrl = firstPage?.thumbnail?.source || null;
+        wikiImageCache[query] = thumbUrl;
+        if (thumbUrl) {
+          imgEl.src = thumbUrl;
+        }
+      } catch (err) {
+        wikiImageCache[query] = null;
+      }
+    }
+
+    // =========================================================================
+    // 5. 篩選邏輯與即時搜尋
+    // =========================================================================
+    function matchesType(spot, typeFilter) {
+      if (typeFilter === 'all') return true;
+      if (typeFilter === 'sea') return spot.types.includes('sea');
+      if (typeFilter === 'night') return spot.types.includes('night');
+      if (typeFilter === 'both') return spot.types.includes('sea') && spot.types.includes('night');
+      return true;
+    }
+
+    function matchesSearch(spot, query) {
+      if (!query) return true;
+      const q = query.trim().toLowerCase();
+      const inBasic =
+        spot.name.toLowerCase().includes(q) ||
+        spot.city.toLowerCase().includes(q) ||
+        spot.district.toLowerCase().includes(q) ||
+        spot.highlight.toLowerCase().includes(q) ||
+        spot.typeLabels.join(' ').toLowerCase().includes(q);
+      if (inBasic) return true;
+      return spot.foods.some(
+        f => f.name.toLowerCase().includes(q) || f.dish.toLowerCase().includes(q)
+      );
+    }
+
+    function getFilteredSpots() {
+      return SPOTS_DATA.filter(spot => {
+        const cityOk = state.city === 'all' || spot.city === state.city;
+        const typeOk = matchesType(spot, state.type);
+        const searchOk = matchesSearch(spot, state.search);
+        return cityOk && typeOk && searchOk;
+      });
+    }
+
+    // 更新各縣市按鈕的即時符合數量
+    function updateCityCounts() {
+      const cities = ['all', '台北市', '新北市', '基隆市'];
+      cities.forEach(c => {
+        const count = SPOTS_DATA.filter(s => {
+          const cityOk = c === 'all' || s.city === c;
+          return cityOk && matchesType(s, state.type) && matchesSearch(s, state.search);
+        }).length;
+        const btn = document.querySelector(`.city-btn[data-city="${c}"] .count-badge`);
+        if (btn) btn.textContent = `(${count})`;
+      });
+    }
+
+    // =========================================================================
+    // 6. 渲染景點卡片牆
+    // =========================================================================
+    function renderSpots() {
+      const grid = document.getElementById('spotsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const summary = document.getElementById('resultSummary');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+
+      const filtered = getFilteredSpots();
+      updateCityCounts();
+
+      const hasActiveFilter = state.city !== 'all' || state.type !== 'all' || state.search.trim() !== '';
+      resetBtn.classList.toggle('hidden', !hasActiveFilter);
+      summary.textContent = `顯示 ${filtered.length} 個景點${state.search ? `（搜尋：「${state.search}」）` : ''}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(spot => {
+        const isFav = state.favorites.includes(spot.id);
+        const visual = getHeaderVisual(spot.themeStyle);
+        const cityColor =
+          spot.city === '台北市' ? 'bg-amber-500/90 text-slate-950' :
+          spot.city === '新北市' ? 'bg-sky-400/90 text-slate-950' :
+          'bg-emerald-400/90 text-slate-950';
+
+        return `
+          <article
+            class="spot-card glass-card rounded-2xl overflow-hidden flex flex-col card-hover cursor-pointer group"
+            data-id="${spot.id}"
+          >
+            <!-- 卡片頂部景觀標頭（漸層 + SVG + 動態真實照片） -->
+            <div class="relative h-44 bg-gradient-to-br ${visual.gradient} overflow-hidden">
+              <div class="absolute inset-0">${visual.svg}</div>
+              <img
+                data-wiki="${spot.wikiQuery}"
+                alt="${spot.name}"
+                class="fade-in-img absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onload="this.classList.add('loaded')"
+                onerror="this.style.display='none'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+
+              <!-- 左上角：縣市與景觀標籤 -->
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold shadow-sm ${cityColor}">${spot.city}</span>
+                ${spot.typeLabels.map(t => `<span class="px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-950/65 text-white backdrop-blur-md border border-white/15">${t}</span>`).join('')}
+              </div>
+
+              <!-- 右上角：收藏愛心按鈕 -->
+              <button
+                type="button"
+                class="fav-btn absolute top-3 right-3 z-10 w-9 h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-all cursor-pointer ${isFav ? 'bg-rose-500 text-white shadow-lg shadow-rose-500/40 scale-105' : 'bg-slate-950/55 text-white/90 hover:bg-slate-950/80'}"
+                data-fav-id="${spot.id}"
+                title="${isFav ? '移出口袋行程' : '加入口袋行程'}"
+              >
+                ${isFav ? '❤️' : '🤍'}
+              </button>
+
+              <!-- 左下角：行政區與景點名稱 -->
+              <div class="absolute bottom-3 left-3 right-3 z-10">
+                <div class="text-[11px] font-medium text-sky-300 mb-0.5">📍 ${spot.district}</div>
+                <h3 class="text-base sm:text-lg font-bold text-white leading-snug drop-shadow">${spot.name}</h3>
+              </div>
+            </div>
+
+            <!-- 卡片內容 -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-2 mb-3">
+                  ${spot.highlight}
+                </p>
+
+                <!-- 時段與交通標籤 -->
+                <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 mb-3">
+                  <span class="px-2 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/90">🕒 ${spot.bestTime}</span>
+                  <span class="px-2 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800/90">${spot.transportTag}</span>
+                </div>
+              </div>
+
+              <!-- 附近必吃美食預覽 -->
+              <div class="pt-3 border-t border-slate-200/70 dark:border-slate-700/60">
+                <div class="text-[11px] font-bold text-amber-600 dark:text-amber-400 mb-1.5 flex items-center justify-between">
+                  <span>🍽️ 附近必吃美食 (${spot.foods.length})</span>
+                  <span class="text-sky-500 dark:text-sky-400 font-semibold group-hover:translate-x-0.5 transition-transform">查看詳情 →</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${spot.foods.map(f => {
+                    const shortName = f.name.length > 13 ? f.name.slice(0, 12) + '…' : f.name;
+                    return `<span class="px-2 py-0.5 rounded-md text-[11px] bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/20">${shortName}</span>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // 觸發卡片點擊與收藏事件
+      grid.querySelectorAll('.spot-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.fav-btn')) return;
+          openSpotModal(card.dataset.id);
+        });
+      });
+
+      grid.querySelectorAll('.fav-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleFavorite(btn.dataset.favId);
+        });
+      });
+
+      // 非同步載入 Wikipedia 照片
+      grid.querySelectorAll('img[data-wiki]').forEach(img => {
+        fetchWikiImage(img.dataset.wiki, img);
+      });
+    }
+
+    // =========================================================================
+    // 7. 景點詳情 Modal
+    // =========================================================================
+    function openSpotModal(spotId) {
+      const spot = SPOTS_DATA.find(s => s.id === spotId);
+      if (!spot) return;
+
+      const modal = document.getElementById('spotModal');
+      const modalBody = document.getElementById('modalBody');
+      const modalFooter = document.getElementById('modalFooter');
+      const isFav = state.favorites.includes(spot.id);
+      const visual = getHeaderVisual(spot.themeStyle);
+      const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.city + ' ' + spot.name)}`;
+
+      modalBody.innerHTML = `
+        <!-- Modal 頂部視覺 -->
+        <div class="relative h-52 sm:h-60 bg-gradient-to-br ${visual.gradient} overflow-hidden">
+          <div class="absolute inset-0">${visual.svg}</div>
+          <img
+            id="modalWikiImg"
+            alt="${spot.name}"
+            class="fade-in-img absolute inset-0 w-full h-full object-cover"
+            onload="this.classList.add('loaded')"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent"></div>
+          <div class="absolute bottom-4 left-5 right-5">
+            <div class="flex flex-wrap gap-1.5 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-sky-400 text-slate-950">${spot.city}・${spot.district}</span>
+              ${spot.typeLabels.map(t => `<span class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-slate-950/70 text-white border border-white/15">${t}</span>`).join('')}
+            </div>
+            <h2 class="text-xl sm:text-2xl font-black text-white">${spot.name}</h2>
+          </div>
+        </div>
+
+        <!-- Modal 詳細資訊 -->
+        <div class="p-5 sm:p-6 space-y-5">
+          <!-- 亮點介紹 -->
+          <div>
+            <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">${spot.highlight}</p>
+          </div>
+
+          <!-- 資訊方塊 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="text-xs font-bold text-sky-600 dark:text-sky-400 mb-1">🕒 最佳造訪時段</div>
+              <div class="text-sm font-medium">${spot.bestTime}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700/60">
+              <div class="text-xs font-bold text-sky-600 dark:text-sky-400 mb-1">🚗 交通與停車資訊</div>
+              <div class="text-xs sm:text-sm leading-relaxed">${spot.transport}</div>
+            </div>
+          </div>
+
+          <!-- 貼心小提醒 -->
+          <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs sm:text-sm text-amber-800 dark:text-amber-200">
+            <span class="font-bold">💡 貼心小提醒：</span>${spot.tips}
+          </div>
+
+          <!-- 附近必吃美食區塊 -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base sm:text-lg font-bold flex items-center gap-2">
+                <span>🍽️</span> 附近必吃美食推薦
+              </h3>
+              <span class="text-xs text-slate-500 dark:text-slate-400">共 ${spot.foods.length} 間精選</span>
+            </div>
+            <div class="space-y-3">
+              ${spot.foods.map((food, idx) => {
+                const foodMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.city + ' ' + food.name)}`;
+                return `
+                  <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                        <h4 class="font-bold text-sm sm:text-base">${food.name}</h4>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">${food.price}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">✨ 招牌必點：${food.dish}</p>
+                      <p class="text-[11px] text-slate-500 dark:text-slate-400">📍 ${food.note}</p>
+                    </div>
+                    <a
+                      href="${foodMapUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200/80 hover:bg-sky-500 hover:text-slate-950 dark:bg-slate-700/80 dark:hover:bg-sky-400 dark:hover:text-slate-950 transition-colors"
+                    >
+                      🗺️ Google 地圖搜尋
+                    </a>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+      modalFooter.innerHTML = `
+        <a
+          href="${mapUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-md shadow-sky-500/20 transition-all"
+        >
+          🧭 開啟景點 Google Maps 導航
+        </a>
+        <button
+          id="modalFavToggleBtn"
+          type="button"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer ${isFav ? 'bg-rose-500 hover:bg-rose-400 text-white' : 'bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700'}"
+        >
+          ${isFav ? '❤️ 已在口袋行程（點擊移除）' : '🤍 加入口袋行程'}
+        </button>
+      `;
+
+      document.getElementById('modalFavToggleBtn').addEventListener('click', () => {
+        toggleFavorite(spot.id);
+        openSpotModal(spot.id); // 更新按鈕狀態
+      });
+
+      const modalImg = document.getElementById('modalWikiImg');
+      fetchWikiImage(spot.wikiQuery, modalImg);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSpotModal() {
+      const modal = document.getElementById('spotModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // =========================================================================
+    // 8. 精選推薦路線渲染
+    // =========================================================================
+    function renderRoutes() {
+      const container = document.getElementById('routesContainer');
+      container.innerHTML = ROUTES_DATA.map(route => {
+        const spots = route.spotIds.map(id => SPOTS_DATA.find(s => s.id === id)).filter(Boolean);
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/25">${route.badge}</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400">🕒 建議 ${route.duration}</span>
+              </div>
+              <h3 class="text-lg font-bold mb-1.5">${route.title}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">${route.desc}</p>
+
+              <!-- 路線展開明細 -->
+              <div id="detail-${route.id}" class="hidden space-y-2.5 mb-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/60">
+                ${spots.map((s, i) => `
+                  <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60">
+                    <span class="w-5 h-5 shrink-0 rounded-full bg-sky-500 text-slate-950 text-xs font-bold flex items-center justify-center mt-0.5">${i + 1}</span>
+                    <div class="min-w-0 flex-1">
+                      <button type="button" class="text-left font-bold text-xs sm:text-sm hover:text-sky-400 transition-colors cursor-pointer" onclick="openSpotModal('${s.id}')">${s.name}</button>
+                      <div class="text-[11px] text-amber-600 dark:text-amber-400 mt-0.5">🍽️ ${s.foods[0].name}、${s.foods[1].name}</div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                class="toggle-route-btn flex-1 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                data-route-id="${route.id}"
+              >
+                展開路線與美食 (${spots.length}站) ▾
+              </button>
+              <button
+                type="button"
+                class="add-route-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-500/15 hover:bg-sky-500/25 text-sky-600 dark:text-sky-300 border border-sky-400/35 transition-colors cursor-pointer"
+                data-route-id="${route.id}"
+              >
+                ➕ 整條加入口袋
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.toggle-route-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const detail = document.getElementById(`detail-${btn.dataset.routeId}`);
+          const isHidden = detail.classList.contains('hidden');
+          detail.classList.toggle('hidden');
+          btn.textContent = isHidden ? '收合路線明細 ▴' : `展開路線與美食 ▾`;
+        });
+      });
+
+      container.querySelectorAll('.add-route-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const route = ROUTES_DATA.find(r => r.id === btn.dataset.routeId);
+          if (!route) return;
+          let addedCount = 0;
+          route.spotIds.forEach(id => {
+            if (!state.favorites.includes(id)) {
+              state.favorites.push(id);
+              addedCount++;
+            }
+          });
+          saveFavorites();
+          updateFavBadge();
+          renderSpots();
+          renderDrawer();
+          showToast(addedCount > 0 ? `已將「${route.title}」加入口袋行程！` : '這條路線的景點都已在你的口袋裡囉！');
+        });
+      });
+    }
+
+    // =========================================================================
+    // 9. 口袋行程收藏與側邊抽屜
+    // =========================================================================
+    function toggleFavorite(spotId) {
+      const idx = state.favorites.indexOf(spotId);
+      const spot = SPOTS_DATA.find(s => s.id === spotId);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast(`已移除「${spot?.name}」`);
+      } else {
+        state.favorites.push(spotId);
+        showToast(`已收藏「${spot?.name}」至口袋行程 ❤️`);
+      }
+      saveFavorites();
+      updateFavBadge();
+      renderSpots();
+      renderDrawer();
+    }
+
+    function updateFavBadge() {
+      document.getElementById('favCountBadge').textContent = state.favorites.length;
+    }
+
+    function renderDrawer() {
+      const list = document.getElementById('drawerList');
+      const subtext = document.getElementById('drawerSubtext');
+      const favSpots = state.favorites.map(id => SPOTS_DATA.find(s => s.id === id)).filter(Boolean);
+
+      subtext.textContent = `已收藏 ${favSpots.length} 個景點`;
+
+      if (favSpots.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-14 px-4">
+            <div class="text-4xl mb-3">🗺️</div>
+            <p class="font-bold text-sm mb-1">口袋行程目前是空的</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">點擊景點右上角的 🤍 或直接加入精選推薦路線，即可建立你的專屬北北基行程！</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = favSpots.map((spot, idx) => `
+        <div class="p-3.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/70 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <button type="button" class="text-left group cursor-pointer" onclick="closeDrawer(); openSpotModal('${spot.id}')">
+              <div class="text-[11px] font-semibold text-sky-600 dark:text-sky-400">#${idx + 1} ${spot.city}・${spot.district}</div>
+              <div class="font-bold text-sm group-hover:text-sky-400 transition-colors">${spot.name}</div>
+            </button>
+            <button type="button" class="remove-fav-btn text-slate-400 hover:text-rose-500 px-1.5 py-0.5 rounded-lg text-xs cursor-pointer" data-id="${spot.id}" title="移除">✕</button>
+          </div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400">🕒 ${spot.bestTime}</div>
+          <div class="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-500/10 rounded-lg p-2">
+            🍽️ ${spot.foods.map(f => f.name).join('、')}
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('.remove-fav-btn').forEach(btn => {
+        btn.addEventListener('click', () => toggleFavorite(btn.dataset.id));
+      });
+    }
+
+    function openDrawer() {
+      const overlay = document.getElementById('drawerOverlay');
+      const panel = document.getElementById('drawerPanel');
+      renderDrawer();
+      overlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        panel.classList.remove('translate-x-full');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDrawer() {
+      const overlay = document.getElementById('drawerOverlay');
+      const panel = document.getElementById('drawerPanel');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 280);
+    }
+
+    // 一鍵複製文字行程表（使用 execCommand 相容 iFrame 環境）
+    function copyItineraryText() {
+      const favSpots = state.favorites.map(id => SPOTS_DATA.find(s => s.id === id)).filter(Boolean);
+      if (favSpots.length === 0) {
+        showToast('口袋行程還是空的，先收藏幾個景點吧！');
+        return;
+      }
+      const lines = ['✨ 我的北北基山海夜景與美食行程 ✨', ''];
+      favSpots.forEach((s, i) => {
+        lines.push(`${i + 1}. 【${s.city}${s.district}】${s.name}`);
+        lines.push(`   🕒 建議時段：${s.bestTime}`);
+        lines.push(`   🍽️ 附近美食：${s.foods.map(f => `${f.name}(${f.price})`).join(' / ')}`);
+        lines.push('');
+      });
+      const text = lines.join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('📋 已複製文字行程表，快貼給朋友吧！');
+      } catch (e) {
+        showToast('複製失敗，請手動選取內容');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 10. 主題切換、按鈕樣式與 Toast
+    // =========================================================================
+    function applyTheme(theme) {
+      const html = document.documentElement;
+      const hero = document.getElementById('top');
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+
+      if (theme === 'dark') {
+        html.classList.add('dark');
+        hero.classList.remove('hero-glow-light');
+        hero.classList.add('hero-glow-dark');
+        icon.textContent = '☀️';
+        label.textContent = '日間海岸模式';
+      } else {
+        html.classList.remove('dark');
+        hero.classList.remove('hero-glow-dark');
+        hero.classList.add('hero-glow-light');
+        icon.textContent = '🌙';
+        label.textContent = '夜間燈火模式';
+      }
+      try {
+        localStorage.setItem(STORAGE_THEME_KEY, theme);
+      } catch (e) {}
+    }
+
+    function updateFilterButtonsUI() {
+      document.querySelectorAll('.city-btn').forEach(btn => {
+        const active = btn.dataset.city === state.city;
+        btn.className = `city-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          active
+            ? 'bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25'
+            : 'bg-slate-200/75 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700/80'
+        }`;
+      });
+
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        const active = btn.dataset.type === state.type;
+        btn.className = `type-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+          active
+            ? 'bg-amber-500 text-slate-950 font-semibold shadow-md shadow-amber-500/25'
+            : 'bg-slate-200/75 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:bg-slate-300/80 dark:hover:bg-slate-700/80'
+        }`;
+      });
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-400 text-white dark:text-slate-950 text-xs sm:text-sm font-semibold shadow-xl transition-all duration-300 opacity-0 translate-y-2';
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    function pickRandomSpot() {
+      const pool = getFilteredSpots();
+      const targetPool = pool.length > 0 ? pool : SPOTS_DATA;
+      const randomSpot = targetPool[Math.floor(Math.random() * targetPool.length)];
+      if (randomSpot) {
+        openSpotModal(randomSpot.id);
+        showToast(`🎲 為你推薦：${randomSpot.city}・${randomSpot.name}`);
+      }
+    }
+
+    // =========================================================================
+    // 11. 初始化與事件綁定
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedState();
+      applyTheme(state.theme);
+      updateFavBadge();
+      updateFilterButtonsUI();
+      renderSpots();
+      renderRoutes();
+
+      // 主題切換
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(state.theme);
+      });
+
+      // 縣市篩選
+      document.querySelectorAll('.city-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.city = btn.dataset.city;
+          updateFilterButtonsUI();
+          renderSpots();
+        });
+      });
+
+      // 景觀篩選
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.type = btn.dataset.type;
+          updateFilterButtonsUI();
+          renderSpots();
+        });
+      });
+
+      // 即時搜尋
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.search);
+        renderSpots();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderSpots();
+      });
+
+      // 重設篩選
+      const resetAll = () => {
+        state.city = 'all';
+        state.type = 'all';
+        state.search = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        updateFilterButtonsUI();
+        renderSpots();
+      };
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAll);
+      document.getElementById('emptyResetBtn').addEventListener('click', resetAll);
+
+      // 隨機推薦
+      document.getElementById('randomPickBtn').addEventListener('click', pickRandomSpot);
+      document.getElementById('heroRandomBtn').addEventListener('click', pickRandomSpot);
+
+      // Modal 關閉事件
+      document.getElementById('closeModalBtn').addEventListener('click', closeSpotModal);
+      document.getElementById('spotModal').addEventListener('click', (e) => {
+        if (e.target.id === 'spotModal') closeSpotModal();
+      });
+
+      // Drawer 開關事件
+      document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      document.getElementById('drawerOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'drawerOverlay') closeDrawer();
+      });
+
+      // 複製與清空口袋清單
+      document.getElementById('copyItineraryBtn').addEventListener('click', copyItineraryText);
+      const clearConfirmBox = document.getElementById('clearConfirmBox');
+      document.getElementById('clearAllBtn').addEventListener('click', () => {
+        if (state.favorites.length === 0) {
+          showToast('口袋清單已經是空的囉！');
+          return;
+        }
+        clearConfirmBox.classList.remove('hidden');
+      });
+      document.getElementById('confirmClearNo').addEventListener('click', () => {
+        clearConfirmBox.classList.add('hidden');
+      });
+      document.getElementById('confirmClearYes').addEventListener('click', () => {
+        state.favorites = [];
+        saveFavorites();
+        updateFavBadge();
+        renderSpots();
+        renderDrawer();
+        clearConfirmBox.classList.add('hidden');
+        showToast('已清空口袋行程');
+      });
+
+      // ESC 鍵關閉 Modal / Drawer
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSpotModal();
+          closeDrawer();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
